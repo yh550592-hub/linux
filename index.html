@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>EL joo Academy | 55 أمر Linux للمبتدئين</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1a2c42 100%);
+            color: #e2e8f0;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            min-height: 100vh;
+        }
+
+        /* تحذير الموبايل - يظهر فقط على الشاشات الصغيرة */
+        .mobile-warning {
+            display: none;
+            background: linear-gradient(135deg, #f97316, #dc2626);
+            color: white;
+            text-align: center;
+            padding: 1.2rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 10000;
+            font-weight: 700;
+            font-size: 1.2rem;
+            border-bottom: 3px solid #fbbf24;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .mobile-warning i {
+            margin: 0 10px;
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .mobile-warning {
+                display: block;
+            }
+            body {
+                padding-top: 80px;
+            }
+        }
+
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 14px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+            border-radius: 30px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #f97316, #d97706);
+            border-radius: 30px;
+            border: 3px solid #0f172a;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #ea580c, #b45309);
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #0b1422;
+            color: white;
+            padding: 1rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 20px 40px -10px rgba(249, 115, 22, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 4px solid #f97316;
+        }
+
+        .logo h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255,255,255,0.05);
+            padding: 0.4rem 1.5rem;
+            border-radius: 60px;
+            backdrop-filter: blur(8px);
+            border: 1px solid #f97316;
+        }
+
+        .logo i {
+            color: #f97316;
+            font-size: 2.2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            font-weight: 600;
+        }
+
+        .nav-links a {
+            color: #f1f5f9;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.5rem 0;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-links a:hover {
+            color: #f97316;
+            border-bottom-color: #f97316;
+            transform: translateY(-3px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(145deg, #0b1a2e 0%, #1e3a5f 100%);
+            border-radius: 0 0 80px 80px;
+            padding: 4rem 8%;
+            margin-bottom: 3rem;
+            box-shadow: 0 30px 50px -20px #f97316;
+            border: 1px solid #f97316;
+            position: relative;
+            overflow: hidden;
+            color: white;
+        }
+
+        .hero::before {
+            content: "Linux";
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            font-size: 15rem;
+            font-weight: 900;
+            color: rgba(249, 115, 22, 0.1);
+            z-index: 0;
+            font-family: 'Inter';
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h2 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, #fed7aa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .hero h2 i {
+            background: #f97316;
+            padding: 15px;
+            border-radius: 50px;
+            color: #0f172a;
+            margin-left: 20px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.8rem;
+            color: #fbbf24;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #e2e8f0;
+            max-width: 70%;
+            margin-bottom: 2rem;
+        }
+
+        .founder-box {
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 60px;
+            padding: 1rem 2.5rem;
+            display: inline-block;
+            border: 1px solid #f97316;
+            margin-top: 1rem;
+        }
+
+        .founder-box i {
+            color: #f97316;
+            margin: 0 8px;
+        }
+
+        /* container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 6%;
+        }
+
+        /* عناوين السكشن */
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin: 3.5rem 0 2.5rem 0;
+            color: #fbbf24;
+            border-right: 12px solid #f97316;
+            padding-right: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .section-title i {
+            color: #f97316;
+            font-size: 3rem;
+            background: #1e293b;
+            padding: 15px;
+            border-radius: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        /* شبكة الأوامر */
+        .commands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* كارت الأمر */
+        .command-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 2rem 1.8rem;
+            box-shadow: 0 25px 40px -15px rgba(249, 115, 22, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid #f97316;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .command-card::before {
+            content: ">";
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            font-size: 12rem;
+            font-weight: 900;
+            color: rgba(249, 115, 22, 0.1);
+            font-family: 'Inter';
+            transform: rotate(15deg);
+        }
+
+        .command-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 40px 60px -10px #f97316;
+            border-color: #fbbf24;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .command-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1.8rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .command-header i {
+            font-size: 3rem;
+            color: #f97316;
+            background: #1e293b;
+            padding: 15px;
+            border-radius: 25px;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.3);
+        }
+
+        .command-name {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #f97316;
+            font-family: 'Inter', monospace;
+            background: #1e293b;
+            padding: 0.2rem 1.2rem;
+            border-radius: 60px;
+            display: inline-block;
+            letter-spacing: 1px;
+        }
+
+        .command-desc {
+            font-size: 1.2rem;
+            color: #fbbf24;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            border-right: 4px solid #f97316;
+            padding-right: 15px;
+        }
+
+        .command-details {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .command-details li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            border-bottom: 1px dashed #f97316;
+            padding-bottom: 0.8rem;
+        }
+
+        .command-details li i {
+            color: #f97316;
+            font-size: 1.2rem;
+            min-width: 25px;
+            margin-top: 4px;
+        }
+
+        .command-details strong {
+            color: #fbbf24;
+            font-weight: 700;
+        }
+
+        .example-box {
+            background: #0f172a;
+            color: #fbbf24;
+            padding: 1rem;
+            border-radius: 20px;
+            font-family: 'Inter', monospace;
+            direction: ltr;
+            text-align: left;
+            margin-top: 1.5rem;
+            border: 1px solid #f97316;
+            font-size: 0.95rem;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.8);
+        }
+
+        .example-box i {
+            color: #f97316;
+            margin-left: 10px;
+        }
+
+        /* قسم التواصل (بدون بريد) */
+        .contact-section {
+            background: #0b1422;
+            border-radius: 80px;
+            padding: 3.5rem 4rem;
+            margin: 4rem 0;
+            box-shadow: 0 30px 50px -15px #f97316;
+            border: 2px solid #f97316;
+            color: white;
+        }
+
+        .contact-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .contact-title i {
+            color: #f97316;
+            font-size: 3rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .contact-item {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 50px;
+            text-align: center;
+            border: 1px solid #f97316;
+            transition: 0.3s;
+        }
+
+        .contact-item:hover {
+            transform: scale(1.05);
+            background: rgba(249, 115, 22, 0.2);
+            border-color: #fbbf24;
+        }
+
+        .contact-item i {
+            font-size: 3rem;
+            color: #f97316;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item .contact-label {
+            font-size: 1.3rem;
+            color: #fbbf24;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item .contact-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            direction: ltr;
+        }
+
+        .contact-item .contact-value a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .contact-item .contact-value a:hover {
+            color: #f97316;
+        }
+
+        /* Footer */
+        footer {
+            background: #0b1422;
+            color: #94a3b8;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 5rem;
+            border-radius: 80px 80px 0 0;
+            border-top: 4px solid #f97316;
+        }
+
+        .footer-logo {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo i {
+            color: #f97316;
+            margin: 0 10px;
+        }
+
+        .footer-founder {
+            font-size: 1.3rem;
+            color: #fbbf24;
+            margin-bottom: 1rem;
+        }
+
+        .footer-copy {
+            font-size: 1.1rem;
+        }
+
+        /* Responsive للأجهزة الصغيرة - تم تحسينها */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 4%;
+            }
+            .hero h2 {
+                font-size: 2.8rem;
+            }
+            .hero p {
+                max-width: 100%;
+                font-size: 1.1rem;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- تحذير الموبايل -->
+    <div class="mobile-warning">
+        <i class="fas fa-laptop"></i> منصة EL joo Academy صممت خصيصاً لأجهزة الكمبيوتر للحصول على أفضل تجربة تعليمية <i class="fas fa-laptop-code"></i>
+    </div>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="logo">
+            <h1><i class="fab fa-linux"></i> EL joo Academy</h1>
+        </div>
+        <div class="nav-links">
+            <a href="#basic"><i class="fas fa-terminal"></i> أساسيات</a>
+            <a href="#files"><i class="fas fa-folder"></i> ملفات</a>
+            <a href="#system"><i class="fas fa-gear"></i> نظام</a>
+            <a href="#network"><i class="fas fa-network-wired"></i> شبكات</a>
+            <a href="#contact"><i class="fas fa-phone"></i> تواصل</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content">
+            <h2><i class="fab fa-linux"></i> EL joo Academy</h2>
+            <div class="subtitle">
+                <i class="fas fa-graduation-cap"></i> 55 أمر Linux للمبتدئين
+            </div>
+            <p>شرح تفصيلي بالعربية لكل أمر مع أمثلة عملية. صممت خصيصاً لطلبة كليات الحاسبات والذكاء الاصطناعي.</p>
+            <div class="founder-box">
+                <i class="fas fa-crown"></i> مؤسس المنصة: البشمهندس يوسف حسن <i class="fas fa-code"></i><br>
+                <span style="font-size: 1.1rem;">طالب بكلية حاسبات وذكاء اصطناعي - جامعة الأزهر</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- قسم الأوامر الأساسية (10 أوامر) -->
+        <div id="basic" class="section-title"><i class="fas fa-terminal"></i> أوامر أساسية (10)</div>
+        <div class="commands-grid">
+            <!-- ls -->
+            <div class="command-card">
+                <div class="command-header"><i class="fas fa-list-ul"></i><span class="command-name">ls</span></div>
+                <div class="command-desc">عرض محتويات المجلد</div>
+                <ul class="command-details">
+                    <li><i class="fas fa-cog"></i> <strong>ls -l</strong> : عرض مفصل</li>
+                    <li><i class="fas fa-cog"></i> <strong>ls -a</strong> : عرض المخفي</li>
+                    <li><i class="fas fa-cog"></i> <strong>ls -lh</strong> : حجم مقروء</li>
+                </ul>
+                <div class="example-box"><i class="fas fa-dollar-sign"></i> ls -la /home</div>
+            </div>
+            <!-- cd -->
+            <div class="command-card">
+                <div class="command-header"><i class="fas fa-arrow-right-to-bracket"></i><span class="command-name">cd</span></div>
+                <div class="command-desc">التنقل بين المجلدات</div>
+                <ul class="command-details">
+                    <li><i class="fas fa-cog"></i> <strong>cd /etc</strong> : الانتقال</li>
+                    <li><i class="fas fa-cog"></i> <strong>cd ..</strong> : رجوع</li>
+                    <li><i class="fas fa-cog"></i> <strong>cd ~</strong> : الرئيسي</li>
+                </ul>
+                <div class="example-box"><i class="fas fa-dollar-sign"></i> cd /var/log</div>
+            </div>
+            <!-- pwd -->
+            <div class="command-card">
+                <div class="command-header"><i class="fas fa-location-dot"></i><span class="command-name">pwd</span></div>
+                <div class="command-desc">عرض المسار الحالي</div>
+                <div class="example-box"><i class="fas fa-dollar-sign"></i> pwd</div>
+            </div>
+            <!-- mkdir -->
+            <div class="command-card">
+                <div class="command-header"><i class="fas fa-folder-plus"></i><span class="command-name">mkdir</span></div>
+                <div class="command-desc">إنشاء مجلد</div>
+                <ul class="command-details">
+                    <li><i class="fas fa-cog"></i> <strong>mkdir myfolder</strong></li>
+                    <li><i class="fas fa-cog"></i> <strong>mkdir -p a/b/c</strong></li>
+                </ul>
+                <div class="example-box"><i class="fas fa-dollar-sign"></i> mkdir projects</div>
+            </div>
+            <!-- rmdir -->
+            <div class="command-card">
+                <div class="command-header"><i class="fas fa-folder-minus"></i><span class="command-name">rmdir</span></div>
+                <div class="command-desc">حذف مجلد فارغ</div>
+                <div class="example-box"><i class="fas fa-dollar-sign"></i> rmdir emptyfolder</div>
+            </div>
+            <!-- rm -->
+            <div class="command-card">
+                <div class="command-header"><i class="fas fa-trash-can"></i><span class="command-name">rm</span></div>
+                <div class="command-desc">حذف ملفات/مجلدات</div>
+                <ul class="command-details">
+                    <li><i class="fas fa-cog"></i> <strong>rm file.txt</strong></li>
+                    <li><i class="fas fa-cog"></i> <strong>rm -rf folder</strong></li>
+                </ul>
+                <div class="example-box"><i class="fas fa-dollar-sign"></i> rm -rf old</div>
+            </div>
+            <!-- cp -->
+            <div class="command-card">
+                <div class="command-header"><i class="fas fa-copy"></i><span class="command-name">cp</span></div>
+                <div class="command-desc">نسخ</div>
+                <ul class="command-details">
+                    <li><i class="fas fa-cog"></i> <strong>cp file1 file2</strong></li>
+                    <li><i class="fas fa-cog"></i> <strong>cp -r dir1 dir2</strong></li>
+                </ul>
+                <div class="example-box"><i class="fas fa-dollar-sign"></i> cp -r /etc /backup</div>
+            </div>
+            <!-- mv -->
+            <div class="command-card">
+                <div class="command-header"><i class="fas fa-cut"></i><span class="command-name">mv</span></div>
+                <div class="command-desc">نقل/إعادة تسمية</div>
+                <div class="example-box"><i class="fas fa-dollar-sign"></i> mv old.txt new.txt</div>
+            </div>
+            <!-- touch -->
+            <div class="command-card">
+                <div class="command-header"><i class="fas fa-hand-pointer"></i><span class="command-name">touch</span></div>
+                <div class="command-desc">إنشاء ملف فارغ</div>
+                <div class="example-box"><i class="fas fa-dollar-sign"></i> touch file.txt</div>
+            </div>
+            <!-- clear -->
+            <div class="command-card">
+                <div class="command-header"><i class="fas fa-eraser"></i><span class="command-name">clear</span></div>
+                <div class="command-desc">مسح الشاشة</div>
+                <div class="example-box"><i class="fas fa-dollar-sign"></i> clear</div>
+            </div>
+        </div>
+
+        <!-- قسم أوامر الملفات (15 أمر) -->
+        <div id="files" class="section-title"><i class="fas fa-file-lines"></i> أوامر الملفات (15)</div>
+        <div class="commands-grid">
+            <!-- cat -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-file"></i><span class="command-name">cat</span></div><div class="command-desc">عرض محتوى الملف</div><div class="example-box"><i class="fas fa-dollar-sign"></i> cat /etc/passwd</div></div>
+            <!-- less -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-book-open"></i><span class="command-name">less</span></div><div class="command-desc">عرض تدريجي</div><div class="example-box"><i class="fas fa-dollar-sign"></i> less large.log</div></div>
+            <!-- more -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-arrow-down"></i><span class="command-name">more</span></div><div class="command-desc">عرض صفحة بصفحة</div><div class="example-box"><i class="fas fa-dollar-sign"></i> more file.txt</div></div>
+            <!-- head -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-arrow-up"></i><span class="command-name">head</span></div><div class="command-desc">عرض أول 10 أسطر</div><div class="example-box"><i class="fas fa-dollar-sign"></i> head -n 5 file</div></div>
+            <!-- tail -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-arrow-down"></i><span class="command-name">tail</span></div><div class="command-desc">عرض آخر 10 أسطر</div><div class="example-box"><i class="fas fa-dollar-sign"></i> tail -f /var/log/syslog</div></div>
+            <!-- grep -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-search"></i><span class="command-name">grep</span></div><div class="command-desc">بحث</div><div class="example-box"><i class="fas fa-dollar-sign"></i> grep "error" log.txt</div></div>
+            <!-- chmod -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-lock"></i><span class="command-name">chmod</span></div><div class="command-desc">صلاحيات</div><div class="example-box"><i class="fas fa-dollar-sign"></i> chmod 755 script.sh</div></div>
+            <!-- chown -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-user-gear"></i><span class="command-name">chown</span></div><div class="command-desc">تغيير المالك</div><div class="example-box"><i class="fas fa-dollar-sign"></i> chown user:group file</div></div>
+            <!-- find -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-magnifying-glass"></i><span class="command-name">find</span></div><div class="command-desc">بحث عن ملفات</div><div class="example-box"><i class="fas fa-dollar-sign"></i> find / -name "*.conf"</div></div>
+            <!-- locate -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-location-dot"></i><span class="command-name">locate</span></div><div class="command-desc">بحث سريع</div><div class="example-box"><i class="fas fa-dollar-sign"></i> locate file.txt</div></div>
+            <!-- wc -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-calculator"></i><span class="command-name">wc</span></div><div class="command-desc">عدد الأسطر والكلمات</div><div class="example-box"><i class="fas fa-dollar-sign"></i> wc -l file.txt</div></div>
+            <!-- sort -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-arrow-down-wide-short"></i><span class="command-name">sort</span></div><div class="command-desc">ترتيب</div><div class="example-box"><i class="fas fa-dollar-sign"></i> sort file.txt</div></div>
+            <!-- uniq -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-filter"></i><span class="command-name">uniq</span></div><div class="command-desc">إزالة التكرار</div><div class="example-box"><i class="fas fa-dollar-sign"></i> uniq file.txt</div></div>
+            <!-- cut -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-scissors"></i><span class="command-name">cut</span></div><div class="command-desc">قص أعمدة</div><div class="example-box"><i class="fas fa-dollar-sign"></i> cut -d':' -f1 /etc/passwd</div></div>
+            <!-- diff -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-not-equal"></i><span class="command-name">diff</span></div><div class="command-desc">مقارنة ملفات</div><div class="example-box"><i class="fas fa-dollar-sign"></i> diff file1 file2</div></div>
+        </div>
+
+        <!-- قسم أوامر النظام (15 أمر) -->
+        <div id="system" class="section-title"><i class="fas fa-gears"></i> أوامر النظام (15)</div>
+        <div class="commands-grid">
+            <!-- ps -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-microchip"></i><span class="command-name">ps</span></div><div class="command-desc">العمليات</div><div class="example-box"><i class="fas fa-dollar-sign"></i> ps aux</div></div>
+            <!-- top -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-chart-pie"></i><span class="command-name">top</span></div><div class="command-desc">مراقبة النظام</div><div class="example-box"><i class="fas fa-dollar-sign"></i> top</div></div>
+            <!-- htop -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-chart-simple"></i><span class="command-name">htop</span></div><div class="command-desc">مراقبة محسنة</div><div class="example-box"><i class="fas fa-dollar-sign"></i> htop</div></div>
+            <!-- kill -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-skull"></i><span class="command-name">kill</span></div><div class="command-desc">إنهاء عملية</div><div class="example-box"><i class="fas fa-dollar-sign"></i> kill -9 PID</div></div>
+            <!-- df -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-hard-drive"></i><span class="command-name">df</span></div><div class="command-desc">مساحة التخزين</div><div class="example-box"><i class="fas fa-dollar-sign"></i> df -h</div></div>
+            <!-- du -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-chart-column"></i><span class="command-name">du</span></div><div class="command-desc">حجم المجلدات</div><div class="example-box"><i class="fas fa-dollar-sign"></i> du -sh *</div></div>
+            <!-- free -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-memory"></i><span class="command-name">free</span></div><div class="command-desc">الذاكرة</div><div class="example-box"><i class="fas fa-dollar-sign"></i> free -h</div></div>
+            <!-- uname -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-info"></i><span class="command-name">uname</span></div><div class="command-desc">معلومات النظام</div><div class="example-box"><i class="fas fa-dollar-sign"></i> uname -a</div></div>
+            <!-- whoami -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-user"></i><span class="command-name">whoami</span></div><div class="command-desc">اسم المستخدم</div><div class="example-box"><i class="fas fa-dollar-sign"></i> whoami</div></div>
+            <!-- who -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-users"></i><span class="command-name">who</span></div><div class="command-desc">المستخدمون الحاليون</div><div class="example-box"><i class="fas fa-dollar-sign"></i> who</div></div>
+            <!-- uptime -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-clock"></i><span class="command-name">uptime</span></div><div class="command-desc">مدة التشغيل</div><div class="example-box"><i class="fas fa-dollar-sign"></i> uptime</div></div>
+            <!-- date -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-calendar"></i><span class="command-name">date</span></div><div class="command-desc">التاريخ والوقت</div><div class="example-box"><i class="fas fa-dollar-sign"></i> date</div></div>
+            <!-- cal -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-calendar-days"></i><span class="command-name">cal</span></div><div class="command-desc">التقويم</div><div class="example-box"><i class="fas fa-dollar-sign"></i> cal 2026</div></div>
+            <!-- alias -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-link"></i><span class="command-name">alias</span></div><div class="command-desc">اختصارات</div><div class="example-box"><i class="fas fa-dollar-sign"></i> alias ll='ls -la'</div></div>
+            <!-- echo -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-print"></i><span class="command-name">echo</span></div><div class="command-desc">طباعة نص</div><div class="example-box"><i class="fas fa-dollar-sign"></i> echo "Hello"</div></div>
+        </div>
+
+        <!-- قسم أوامر الشبكات (10 أوامر) -->
+        <div id="network" class="section-title"><i class="fas fa-network-wired"></i> أوامر الشبكات (10)</div>
+        <div class="commands-grid">
+            <!-- ifconfig -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-wifi"></i><span class="command-name">ifconfig</span></div><div class="command-desc">إعدادات الشبكة</div><div class="example-box"><i class="fas fa-dollar-sign"></i> ifconfig</div></div>
+            <!-- ip -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-ip"></i><span class="command-name">ip</span></div><div class="command-desc">عناوين IP</div><div class="example-box"><i class="fas fa-dollar-sign"></i> ip addr show</div></div>
+            <!-- ping -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-circle-nodes"></i><span class="command-name">ping</span></div><div class="command-desc">اختبار الاتصال</div><div class="example-box"><i class="fas fa-dollar-sign"></i> ping google.com</div></div>
+            <!-- netstat -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-diagram-project"></i><span class="command-name">netstat</span></div><div class="command-desc">إحصائيات الشبكة</div><div class="example-box"><i class="fas fa-dollar-sign"></i> netstat -tulpn</div></div>
+            <!-- ss -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-sitemap"></i><span class="command-name">ss</span></div><div class="command-desc">مآخذ الشبكة</div><div class="example-box"><i class="fas fa-dollar-sign"></i> ss -tuln</div></div>
+            <!-- nslookup -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-dns"></i><span class="command-name">nslookup</span></div><div class="command-desc">استعلام DNS</div><div class="example-box"><i class="fas fa-dollar-sign"></i> nslookup google.com</div></div>
+            <!-- dig -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-server"></i><span class="command-name">dig</span></div><div class="command-desc">استعلام DNS متقدم</div><div class="example-box"><i class="fas fa-dollar-sign"></i> dig google.com</div></div>
+            <!-- wget -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-download"></i><span class="command-name">wget</span></div><div class="command-desc">تحميل ملفات</div><div class="example-box"><i class="fas fa-dollar-sign"></i> wget example.com/file</div></div>
+            <!-- curl -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-cloud-arrow-down"></i><span class="command-name">curl</span></div><div class="command-desc">نقل بيانات</div><div class="example-box"><i class="fas fa-dollar-sign"></i> curl https://api.example.com</div></div>
+            <!-- ssh -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-terminal"></i><span class="command-name">ssh</span></div><div class="command-desc">اتصال عن بعد</div><div class="example-box"><i class="fas fa-dollar-sign"></i> ssh user@192.168.1.1</div></div>
+        </div>
+
+        <!-- قسم أوامر إضافية (5 أوامر) -->
+        <div class="section-title"><i class="fas fa-plus-circle"></i> أوامر إضافية (5)</div>
+        <div class="commands-grid">
+            <!-- history -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-clock-rotate-left"></i><span class="command-name">history</span></div><div class="command-desc">سجل الأوامر</div><div class="example-box"><i class="fas fa-dollar-sign"></i> history</div></div>
+            <!-- man -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-book"></i><span class="command-name">man</span></div><div class="command-desc">دليل المساعدة</div><div class="example-box"><i class="fas fa-dollar-sign"></i> man ls</div></div>
+            <!-- whatis -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-question"></i><span class="command-name">whatis</span></div><div class="command-desc">وصف مختصر</div><div class="example-box"><i class="fas fa-dollar-sign"></i> whatis cat</div></div>
+            <!-- whereis -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-map-pin"></i><span class="command-name">whereis</span></div><div class="command-desc">مكان الأمر</div><div class="example-box"><i class="fas fa-dollar-sign"></i> whereis bash</div></div>
+            <!-- which -->
+            <div class="command-card"><div class="command-header"><i class="fas fa-location-arrow"></i><span class="command-name">which</span></div><div class="command-desc">مسار الأمر</div><div class="example-box"><i class="fas fa-dollar-sign"></i> which python</div></div>
+        </div>
+
+        <!-- قسم التواصل (بدون بريد إلكتروني) -->
+        <div id="contact" class="contact-section">
+            <div class="contact-title">
+                <i class="fas fa-headset"></i> تواصل مع البشمهندس يوسف حسن
+            </div>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <div class="contact-label">واتساب</div>
+                    <div class="contact-value"><a href="https://wa.me/201023155515" target="_blank">01023155515</a></div>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-instagram"></i>
+                    <div class="contact-label">إنستجرام</div>
+                    <div class="contact-value"><a href="https://instagram.com/youssef_hassan196" target="_blank">youssef_hassan196</a></div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem; font-size: 1.3rem; color: #fbbf24;">
+                <i class="fas fa-graduation-cap"></i> كلية حاسبات وذكاء اصطناعي - جامعة الأزهر
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">
+            <i class="fab fa-linux"></i> EL joo Academy <i class="fas fa-code"></i>
+        </div>
+        <div class="footer-founder">
+            البشمهندس يوسف حسن | طالب بكلية حاسبات وذكاء اصطناعي - جامعة الأزهر
+        </div>
+        <div class="footer-copy">
+            <i class="fas fa-copyright"></i> جميع الحقوق محفوظة 2026 | 55 أمر Linux للمبتدئين
+        </div>
+    </footer>
+</body>
+</html>
